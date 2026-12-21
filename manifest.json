@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Make Your App",
+  "version": "10.4.1",
+  "description": "Make Your App Pro for Lovable",
+  "permissions": [
+    "storage",
+    "cookies",
+    "tabs"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "host_permissions": [
+    "*://lovable.dev/*",
+    "*://*.lovable.dev/*",
+    "*://*.lovable.app/*",
+    "*://lovable.app/*",
+    "http://16.171.141.198:3000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://lovable.dev/*",
+        "*://*.lovable.dev/*",
+        "*://*.lovable.app/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://lovable.dev/*",
+        "*://*.lovable.dev/*",
+        "*://*.lovable.app/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "*://lovable.dev/*",
+        "*://*.lovable.dev/*",
+        "*://*.lovable.app/*"
+      ]
+    }
+  ]
+}
